@@ -1,0 +1,41 @@
+<html>
+
+    <%- include("./partials/head.ejs") %>
+
+    <body>
+
+        <%- include("./partials/nav.ejs") %>
+
+        <div class="index content">
+
+            <% if (blogs.length === 0) { %>
+
+                <p>No blogs found</p>
+
+            <% } else { %>
+
+                <div class="blogs">
+
+                    <% blogs.forEach(blog => { %>
+
+                        <a href="/blogs/<%= blog._id %>" class="single">
+
+                            <h3 class="title"><%= blog.title %></h3>
+
+                            <p class="snippet"><%= blog.snippet %></p>
+
+                        </a>
+
+                    <% }) %>
+
+                </div>
+
+            <% } %>
+
+        </div>
+
+        <%- include("./partials/footer.ejs") %>
+
+    </body>
+    
+</html>
