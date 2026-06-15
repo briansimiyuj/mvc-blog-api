@@ -4,6 +4,8 @@ import fs from "fs"
 import { dirname, join } from "path"
 import connectDB from "./config/db.js"
 import { fileURLToPath } from "url"
+import router from "./routes/blogRoutes.js"
+import Blog from "./models/Blog.js"
 
 dotenv.config()
 
@@ -14,7 +16,27 @@ const app = express(),
       __fileName = fileURLToPath(import.meta.url), 
       __dirName = dirname(__fileName)
 
+app.set("view engine", "ejs")
+
 app.use(express.static(join(__dirName, "public")))
+
+app.get("/", async(req, res) =>{
+
+    const blogs = await Blog.find()
+                           .sort({ createdAt: -1 })
+    
+    res.render("index", { title: "Home", blogs })
+
+})
+
+app.get("/about", (req, res) =>{
+
+    res.render("about", { title: "About" })
+
+})
+
+app.use("/blogs", router)
+
       
 app.listen(PORT, () =>{
 
