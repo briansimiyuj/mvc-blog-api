@@ -41,6 +41,12 @@ app.get("/about", (req, res) =>{
 
 app.use("/blogs", router)
 
+app.use((req, res) =>{
+
+    res.status(404).render("404", { title: 'Not Found Page' })
+
+})
+
       
 app.listen(PORT, () =>{
 
