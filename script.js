@@ -6,6 +6,7 @@ import connectDB from "./config/db.js"
 import { fileURLToPath } from "url"
 import router from "./routes/blogRoutes.js"
 import Blog from "./models/Blog.js"
+import logger from "./middleware/logger.js"
 
 dotenv.config()
 
@@ -17,7 +18,7 @@ const app = express(),
       __dirName = dirname(__fileName)
 
 app.use(express.json())
-
+      
 app.use(express.urlencoded({ extended: true }))
 
 app.set("view engine", "ejs")
@@ -41,15 +42,38 @@ app.get("/about", (req, res) =>{
 
 app.use("/blogs", router)
 
-app.use((req, res) =>{
-
-    res.status(404).render("404", { title: 'Not Found Page' })
-
-})
 
       
 app.listen(PORT, () =>{
 
     console.log(`Server is running on port ${PORT}`)
+
+})
+
+app.get("/test-error", (req, res, next) => {
+    
+    const err = new Error("Test error triggered manually")
+    
+    err.status = 500 
+    
+    next(err)
+    
+})
+
+app.use((req, res) =>{
+    
+    res.status(404).render("404", { title: 'Not Found Page' })
+
+})
+
+app.use((err, req, res, next) =>{
+    
+    console.error(err.stack)
+
+    logger.emit("log", `Error: ${err.message}`)
+
+    logger.emit("grade", "PART 7 ✅ Global error handler and 404 middleware added")
+
+    res.status(err.status || 500).json({ error: err.message || "Internal Server Error" })
 
 })
