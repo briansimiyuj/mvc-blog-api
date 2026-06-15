@@ -16,6 +16,10 @@ const app = express(),
       __fileName = fileURLToPath(import.meta.url), 
       __dirName = dirname(__fileName)
 
+app.use(express.json())
+
+app.use(express.urlencoded({ extended: true }))
+
 app.set("view engine", "ejs")
 
 app.use(express.static(join(__dirName, "public")))

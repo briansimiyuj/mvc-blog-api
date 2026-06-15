@@ -31,7 +31,7 @@ const getSingleBlog = async(req, res) =>{
 
         if(!blog) return res.status(404).json({ message: "Blog not found" })
 
-        res.status(200).json(blog)
+        res.render("details", { blog: blog, title: blog.title })
     
     }catch(error){
 
@@ -46,14 +46,18 @@ const createBlog = async(req, res) =>{
     try{
         
         const { title, snippet, body, author, category } = req.body, 
-              newBlog = await Blog({ title, snippet, body, author, category }),
-              savedBlog = await newBlog.save()
+              newBlog = new Blog({ title, snippet, body, author, category })
+              
+        await newBlog.save()
+              
+            .then(() => res.redirect("/"))
+    
+            .catch(err => console.log(err))
 
-        logger.emit("log", `Created a new blog titled ${savedBlog.title}`)
+        logger.emit("log", `Created a new blog titled ${newBlog.title}`)
 
         logger.emit("grade", "PART 3 ✅ Blog created and saved to MongoDB")
 
-        res.status(201).json(savedBlog)
 
     }catch(error){
 
