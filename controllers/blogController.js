@@ -63,6 +63,12 @@ const createBlog = async(req, res) =>{
 
 }
 
+const createBlogPost = async(req, res) =>{
+
+    res.render("create", { title: 'Create Blog' })
+
+}
+
 const updateBlog = async(req, res) =>{
 
     try{
@@ -101,4 +107,4 @@ const deleteBlog = async(req, res) =>{
 
 }
 
-export { getAllBlogs, getSingleBlog, createBlog, updateBlog, deleteBlog }
+export { getAllBlogs, getSingleBlog, createBlog, updateBlog, deleteBlog, createBlogPost }
