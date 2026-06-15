@@ -1,5 +1,5 @@
 import express from "express"
-import { createBlog, createBlogPost, deleteBlog, getAllBlogs, getSingleBlog, updateBlog } from "../controllers/blogController.js"
+import { createBlog, createBlogPost, deleteBlog, getAllBlogs, getSingleBlog, searchBlogs, updateBlog } from "../controllers/blogController.js"
 
 const router = express.Router()
 
@@ -8,6 +8,8 @@ router.get("/", getAllBlogs)
 router.post("/", createBlog)
 
 router.get("/create", createBlogPost)
+
+router.get("/search", searchBlogs)
 
 router.get("/:id", getSingleBlog)
 

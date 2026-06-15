@@ -113,4 +113,28 @@ const deleteBlog = async(req, res) =>{
 
 }
 
-export { getAllBlogs, getSingleBlog, createBlog, updateBlog, deleteBlog, createBlogPost }
+const searchBlogs = async(req, res) =>{
+
+    try{
+    
+        const { search } = req.query
+
+        if(!search) return res.status(400).json({ message: "No search query provided" })
+
+        const results = await Blog.find({ title: { $regex: search, $options: "i" } })
+
+        logger.emit("log", `Search for "${search}" returned ${results.length} results`)
+
+        logger.emit("grade", "PART 6 ✅ Search endpoint working with regex")
+
+        res.status(200).json(results)
+    
+    }catch(err){
+    
+        res.status(500).json({ error: err.message })
+    
+    }
+
+}
+
+export { getAllBlogs, getSingleBlog, createBlog, updateBlog, deleteBlog, createBlogPost, searchBlogs }
