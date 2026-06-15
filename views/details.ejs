@@ -12,12 +12,14 @@
 
             <p><%= blog.body %></p>
 
-            <button class="delete" onclick="deleteBlog('<%= blog._id %>')">Delete</button>
+            <button class="delete" data-id="<%= blog._id %>">Delete</button>
 
         </div>
 
         <%- include("./partials/footer.ejs") %>
 
     </body>
-    
+
+    <script src="/script.js"></script>
+
 </html>

@@ -101,7 +101,9 @@ const deleteBlog = async(req, res) =>{
 
         if(!deletedBlog) return res.status(404).json({ message: "Blog not found" })
 
-        res.status(200).json({ message: "Blog deleted" })
+        logger.emit("grade", "PART 5 ✅ Blog deleted from MongoDB")
+
+        res.status(200).json({ redirect: "/" })
 
     }catch(error){
 
