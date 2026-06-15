@@ -1,0 +1,102 @@
+import Blog from "../models/Blog.js"
+import logger from "../middleware/logger.js"
+
+const getAllBlogs = async(req, res) =>{
+
+    try{
+    
+        const blogs = await Blog.find()
+                       .sort({ createdAt: -1 })
+
+        logger.emit("log", `Fetched ${blogs.length} blogs}`)
+
+        res.status(200).json(blogs)
+    
+    }catch(error){
+    
+        res.status(500).json({ error: error.message })
+    
+    }
+
+}
+
+const getSingleBlog = async(req, res) =>{
+
+    try{
+    
+        const ID = req.params.id,
+              blog = await Blog.findById(ID)
+
+        if(!blog) return res.status(404).json({ message: "Blog not found" })
+
+        res.status(200).json(blog)
+    
+    }catch(error){
+
+        res.status(500).json({ error: error.message })   
+          
+    }
+
+}
+
+const createBlog = async(req, res) =>{
+
+    try{
+        
+        const { title, snippet, body, author, category } = req.body, 
+              newBlog = await Blog({ title, snippet, body, author, category }),
+              savedBlog = await newBlog.save()
+
+        logger.emit("log", `Created a new blog titled ${savedBlog.title}`)
+
+        logger.emit("grade", "PART 3 ✅ Blog created and saved to MongoDB")
+
+        res.status(201).json(savedBlog)
+
+    }catch(error){
+
+        res.status(400).json({ error: error.message })
+
+    }
+
+}
+
+const updateBlog = async(req, res) =>{
+
+    try{
+    
+        const ID = req.params.id,
+              updatedBlog = await Blog.findByIdAndUpdate(ID, req.body, { new: true, runValidators: true })
+
+        if(!updatedBlog) return res.status(404).json({ message: "Blog not found" })
+
+        res.status(200).json(updatedBlog)
+    
+    }catch(error){
+        
+        res.status(400).json({ error: error.message })
+    
+    }
+
+}
+
+const deleteBlog = async(req, res) =>{
+
+    try{
+
+        const ID = req.params.id,
+              deletedBlog = await Blog.findByIdAndDelete(ID)
+
+        if(!deletedBlog) return res.status(404).json({ message: "Blog not found" })
+
+        res.status(200).json({ message: "Blog deleted" })
+
+    }catch(error){
+
+        res.status(400).json({ error: error.message })
+
+    }
+
+}
+
+export { getAllBlogs, getSingleBlog, createBlog, updateBlog, deleteBlog }
