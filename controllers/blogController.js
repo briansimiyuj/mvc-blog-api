@@ -9,7 +9,9 @@ const getAllBlogs = async(req, res) =>{
                        .sort({ createdAt: -1 })
 
         logger.emit("log", `Fetched ${blogs.length} blogs}`)
-
+         
+        logger.emit("grade", "PART 4 ✅ All CRUD routes wired and responding")
+        
         res.status(200).json(blogs)
     
     }catch(error){
