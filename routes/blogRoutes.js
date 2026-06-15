@@ -5,7 +5,7 @@ const router = express.Router()
 
 router.get("/", getAllBlogs)
 
-router.post("/create", createBlog)
+router.post("/", createBlog)
 
 router.get("/create", createBlogPost)
 
