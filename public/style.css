@@ -92,6 +92,43 @@ nav ul a{
     padding-top: 48px;
 }
 
+.filter-menu{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 2rem;
+    margin-bottom: 24px;
+}
+
+.filter-menu label{
+    color: var(--text);
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+.filter-menu select{
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.03);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+
+.filter-menu select:focus{
+    outline: none;
+    box-shadow: 0 4px 16px rgba(124,58,237,0.12);
+}
+
+.filter-menu select option{
+    background: var(--surface);
+    color: var(--text);
+}
+
 .blogs{
     display: grid;
     gap: 18px;
