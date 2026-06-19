@@ -5,7 +5,7 @@
   "main": "script.js",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "vitest",
     "dev": "nodemon script.js"
   },
   "author": "Brian Simiyu",
@@ -16,5 +16,8 @@
     "express": "^5.2.1",
     "mongoose": "^9.7.0",
     "morgan": "^1.11.0"
+  },
+  "devDependencies": {
+    "vitest": "^4.1.9"
   }
 }
