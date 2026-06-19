@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, test } from "vitest"
-import { createBlog, deleteBlog, getAllBlogs, getSingleBlog } from "../controllers/blogController"
+import { createBlog, deleteBlog, getAllBlogs, getSingleBlog, updateBlog } from "../controllers/blogController"
 import Blog from "../models/Blog"
 
 describe("CRUD operations for blogs", () =>{
@@ -177,6 +177,73 @@ describe("CRUD operations for blogs", () =>{
 
         expect(res.redirectUrl).toBe("/")
     
+    })
+
+    test("update a blog", async() =>{
+
+        const freshBlog = new Blog({
+
+            title: "Original Title",
+            snippet: "Original snippet",
+            body: "Original body content here",
+            author: "Original Author"
+
+        }),
+           saved = await freshBlog.save()
+        
+        const req ={
+
+            params: { id: saved._id },
+            body:{
+
+                title: "What Is Node JavaScript",
+                snippet: "Node JS is a runtime environment for executing JavaScript code outside of a browser",
+                body: "Node JS is a runtime environment for executing JavaScript code outside of a browser. It is used to build server-side applications and can be used to create APIs, web servers, and other types of applications. Node JS is built on the V8 JavaScript engine and uses an event-driven, non-blocking I/O model, which makes it highly efficient for handling large amounts of data and connections.",
+                author: "Michael Wafula"
+
+            }
+
+        },
+            res ={
+
+                status: function(code){
+
+                    this.code = code
+                    return this
+
+                },
+
+                json: function(data){
+
+                    this.data = data
+                    return this
+
+                },
+
+                render: function(view, data){
+
+                    this.view = view
+                    this.data = data
+                    return this
+
+                },
+
+                redirect: function(url){
+
+                    this.redirectUrl = url
+                    return this
+
+                }
+            }
+
+        await updateBlog(req, res)
+
+        expect(res.code).toBe(200)
+        
+        expect(res.data.author).toBe("Michael Wafula")
+        
+        expect(res.data.title).toBe("What Is Node JavaScript")
+
     })
 
 })
