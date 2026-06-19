@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, test } from "vitest"
-import { createBlog, deleteBlog, getAllBlogs, getSingleBlog, updateBlog } from "../controllers/blogController"
+import { createBlog, deleteBlog, getAllBlogs, getSingleBlog, searchBlogs, updateBlog } from "../controllers/blogController"
 import Blog from "../models/Blog"
 
 describe("CRUD operations for blogs", () =>{
@@ -244,6 +244,42 @@ describe("CRUD operations for blogs", () =>{
         
         expect(res.data.title).toBe("What Is Node JavaScript")
 
+    })
+
+    test("search blogs", async() =>{
+
+        const req = { query: { search: "Node" } },
+              res ={
+
+                status: function(code){
+
+                    this.code = code
+                    return this
+
+                },
+
+                json: function(data){
+
+                    this.data = data
+                    return this
+
+                },
+
+                render: function(view, data){
+
+                    this.view = view
+                    this.data = data
+                    return this
+                    
+                }
+
+            }
+
+        await searchBlogs(req, res)    
+
+        expect(res.code).toBe(200)
+
+        expect(res.data.length).toBeGreaterThan(0)
     })
 
 })
