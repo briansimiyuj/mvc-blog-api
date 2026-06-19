@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, test } from "vitest"
-import { getAllBlogs, getSingleBlog } from "../controllers/blogController"
+import { deleteBlog, getAllBlogs, getSingleBlog } from "../controllers/blogController"
 import Blog from "../models/Blog"
 
 describe("CRUD operations for blogs", () =>{
@@ -89,6 +89,42 @@ describe("CRUD operations for blogs", () =>{
 
         expect(res.data.title).toBe("Test blog")
     
+    })
+
+    test("delete a blog", async() =>{
+
+        const req = { params: { id: testBlogID } },
+              res ={
+
+                status: function(code){
+
+                    this.code = code
+                    return this
+
+                },
+
+                json: function(data){
+
+                    this.data = data
+                    return this
+
+                },
+
+                render: function(view, data){
+
+                    this.view = view
+                    this.data = data
+                    return this
+
+                }
+              }
+
+        await deleteBlog(req, res)
+
+        expect(res.code).toBe(200)
+
+        expect(res.data).toEqual({ redirect: "/" })
+        
     })
 
 })
